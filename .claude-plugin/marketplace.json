@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "one-goal",
+  "description": "One goal, eight gated stages, one timebox.",
+  "owner": {
+    "name": "cghunters"
+  },
+  "plugins": [
+    {
+      "name": "one-goal",
+      "description": "A timeboxed, gated working session for Claude Code: goal to acceptance, with drift called out.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "one-goal",
+  "version": "0.0.1",
+  "description": "One goal, eight gated stages, one timebox. A session skill for Claude Code that counts human minutes only and calls out drift.",
+  "author": {
+    "name": "cghunters",
+    "url": "https://github.com/cghunters"
+  },
+  "homepage": "https://github.com/cghunters/one-goal",
+  "repository": "https://github.com/cghunters/one-goal",
+  "license": "MIT",
+  "keywords": ["skills", "timebox", "session", "scope", "spec", "productivity"]
+}
