@@ -121,7 +121,7 @@ case "$cmd" in
     n=$(( ( $(date +%s) + $$ ) % 10000 ))
     while [ -f "$STATE/s$n.state" ]; do n=$(( (n + 1) % 10000 )); done
     id="s$n"; F="$STATE/$id.state"
-    label=$(printf '%s' "$*" | tr '\n' ' ')
+    label=$(printf '%s' "$*" | tr '\n' ' ' | sed 's/ *: */ - /g')   # ': ' would break the log header
     {
       echo "start=$(date +%s)"; echo "limit=$limit"; echo "paused=0"
       echo "pause_at=0"; echo "stage=1"; echo "drifts=0"; echo "ended=0"
@@ -153,7 +153,7 @@ case "$cmd" in
   drift)
     open_session "${1:-}"; id=$1; shift
     put "$F" drifts $(( $(num "$F" drifts) + 1 ))
-    note=$(printf '%s' "$*" | tr '\n' ' ')
+    note=$(printf '%s' "$*" | tr '\n;' ' ,' | sed 's/ *: */ - /g')   # ';' separates notes, ': ' breaks the header
     [ -n "$note" ] && printf 'drift_note=%s\n' "$note" >> "$F"
     footer "$id"
     ;;

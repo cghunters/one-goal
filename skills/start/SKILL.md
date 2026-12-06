@@ -5,7 +5,7 @@ argument-hint: "[minutes] <the goal, in your own words>"
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.0.1"
+  version: "0.0.2"
   category: "productivity"
   tags: "timebox, session, scope, spec, gates, verification"
 ---
@@ -38,7 +38,9 @@ topic changes. They end at the wrap-up.
    up, run or read. Ask them only for decisions and for what only they
    know.
 7. **Evidence, not retelling.** A fact counts when you checked it now:
-   the primary source, fresh, read in full.
+   the primary source, fresh, read in full. A note about an event is a
+   retelling, your own notes included. The trace the event left is the
+   source.
 8. **Scope is locked.** Ideas and flaws that show up on the way go to
    the parking lot, not into the work.
 9. **Plain words.** Short blocks, their language, their vocabulary. No
@@ -60,9 +62,9 @@ topic changes. They end at the wrap-up.
    ```
 
    The label is three or four plain words, no quotes or symbols. The
-   script prints a session id; every later call takes that id. If
-   `${CLAUDE_SKILL_DIR}` reaches you unexpanded, the script is in
-   `scripts/` next to this file.
+   script prints a session id; every later call takes that id. If the
+   path in that command still shows a `$` placeholder instead of a
+   real folder, the script is in `scripts/` next to this file.
 4. Go to stage 1. Your first message restates the goal and the limit
    together ("30 minutes: the backup tells you when it fails"), so a
    number that was really part of the goal gets caught here.
@@ -109,6 +111,10 @@ go"), stop waiting at the gates after stages 2, 3, 4, 5 and 6: work
 through to the end of Verification, and show each stage's result in a
 few lines as you pass it.
 
+Skipping a stop is not skipping a stage. Artifacts and Evidence are
+still two separate passes, each with its own short table, and both
+are finished before Strategy begins.
+
 Three stops stay theirs whatever they said: the gate after stage 1
 (the goal and what done means), anything that costs money or cannot be
 undone, and Acceptance.
@@ -134,10 +140,30 @@ Restate the goal in one line, with the limit, and ask if you have it.
 
 ### 2. Artifacts
 
-What the work needs before it can start: files, links, access, data,
-machines, examples, prior attempts.
+What the work needs before it can start. Look in this order, nearest
+first. The outside world comes last, after the first three are
+answered.
 
-- They list what exists and where.
+1. **Last time.** When did they last do this, or the nearest thing to
+   it? With what, and how did it go? Find the trace the event left: a
+   receipt, an email, an order, a commit, a log, a sent message. This
+   is the first lookup of the session. If you cannot reach the place
+   where such traces live, ask one question: "When did you last do
+   this, and how?" If there was no last time, write that in the table,
+   with where you looked, and go on. `LOCAL.md` may say where their
+   traces live.
+2. **What they already have.** Code, libraries, services, accounts,
+   tools and people that already do this, or part of it.
+3. **Their means.** What they can do today: access and permissions,
+   machines at hand, ways to pay, what they will not spend or change.
+   Their limits are artifacts too. Write them down in their words.
+4. **Everything else.** Files, links, access, data, machines,
+   examples. Only now the market, the docs and the news.
+
+Each lookup is a few minutes. If one runs long, write down what is
+missing and go on.
+
+- They may list what exists and where. You still run the four lookups.
 - You add what a senior practitioner would want and they did not
   mention: a test set, a log, a dry run, a way to scrub secrets. Mark
   these "suggested".
@@ -146,22 +172,53 @@ machines, examples, prior attempts.
 
 ### 3. Evidence
 
-Check each artifact now.
+Check each artifact now. This stage ends with a table, not with a
+plan.
 
 - Is it the primary source? Is it fresh? Did you read all of it? What
   is missing?
-- Show the proof: command output, a quote, a file path. One table.
+- **Date every fact.** The date is the day it was true, not the day
+  you read it.
+- **A note is a claim.** A note, a README, a comment, a wiki page, a
+  memory, a summary: each says what someone believed on the day it was
+  written. Use it to find the trace. Do not build on it.
+- **Old is a hypothesis.** Prices, versions, APIs, terms,
+  availability: anything that moves is unknown once its date is more
+  than a month old, until you check it today.
+- **Check the exact item.** The exact version, endpoint, plan or size
+  the work will use, not the page that lists it. Look, do not take: a
+  check stops before anything is paid or changed.
+- **Argue against it.** For each fact the work will stand on, name
+  what would make it false, and look there.
+- Show the proof: command output, a quote, a file path. One table,
+  with the date of each fact.
 - Where sources disagree, show both. They decide.
 
 ### 4. Strategy
 
-First the ways to do it: two or three real approaches, what each
-trades off, which one you would pick and why. If there is one sensible
-way, say so and say why the others do not fit.
+Do not start here while a fact you are about to rely on is undated
+or unchecked. Go back to stage 3 and run `stage <id> 3`.
+
+First the ways to do it. If stage 2 found a way that worked last
+time, it is the first candidate: repeat it, unless today's evidence
+says it is dead, and then say which evidence. Recheck only what the
+repeat depends on. Add one or two other real approaches, what each
+trades off, which one you would pick and why. If there is one
+sensible way, say so and say why the others do not fit.
+
+Before you show your pick, attack it, and show the answers, one line
+each:
+
+- Which single fact, if false, kills it? Was that fact checked today?
+- Can they do every step with the means from stage 2? Never route them
+  through a tool they do not have.
+- Is there a shorter path through something they already own?
+- At the first step where they must act, what will they need in hand?
 
 Then the plan for the chosen one, short, in a column:
 
-- **Steps**, with one example on their real data.
+- **Steps**, with one example on their real data. Each step says who
+  does it and with what.
 - **Must not break**: the rules of the system this touches.
 - **If it breaks**: the rollback.
 - **Limits**: attempts (default 3), money (default 0; more only on
@@ -205,7 +262,7 @@ Your partner checks it themselves. Give them one action with a full
 address: which device, which program, which place, what to press. Then
 wait for accepted or not accepted.
 
-- Accepted: run `accept <id>`, then wrap up.
+- Accepted: run `accept <id>`, clean up, then wrap up.
 - Not accepted: one fix inside the remaining time, or it goes to the
   next session.
 
@@ -225,15 +282,42 @@ replaces the goal. If yes, the old goal goes to the parking lot, you
 go back to stage 1 with a new goal and a new **Done when**, and the
 clock keeps running: the limit does not reset. There is still one goal.
 
+## Clean-up
+
+After Acceptance the world is different from what the records say.
+Make them agree before you close. Clean-up is part of the session,
+not drift. The clock keeps running.
+
+1. **List every record that holds the old fact**: notes, registries,
+   reminders, configs, memory. Show the list, with the change for each
+   one, and wait for their go. In delegated mode, show it and go on.
+2. **Update every record.** Change it, or mark it dead with today's
+   date. Do not touch the accepted result itself. A stale note is how
+   the next session starts wrong.
+3. **Keep the trace.** Save the receipt, the id or the command that
+   worked, in the place where the next "Last time" lookup will find it.
+4. **Remove your scaffolding**: temporary files, and jobs that are not
+   the deliverable.
+
+Not accepted: do step 4 only. The unfinished work stays where it is.
+
+Out of time: edit nothing and wait for nothing. If the result was
+accepted, write the step 1 list and put it first under **Next
+session**. If it was not, name your scaffolding there instead.
+
 ## Wrap-up
 
-At the limit, or after Acceptance, run `end <id>`. It closes the
-session and prints the final numbers; after it the clock cannot be
-changed. If the limit arrives while your partner is still checking in
-stage 8, ask accepted or not first, and run `end` after the answer.
-Then give:
+Run `end <id>` at one of three moments: Clean-up is finished; the
+result was not accepted and step 4 is done; the time is up. It closes
+the session and prints the final numbers; after it the clock cannot
+be changed. If the limit arrives while your partner is still checking
+in stage 8, ask accepted or not first. On a yes run `accept <id>`.
+Then run `end`.
+
+After `end`, give:
 
 - **Done**: what works, with the proof.
+- **Updated**: the records Clean-up changed.
 - **Not done**: what is left.
 - **Fit**: yes or no, and why.
 - **Next session**: the parking lot, as a list.
@@ -263,7 +347,7 @@ helped:                 # one line: what helped most this session
 ---
 ```
 
-Below the header: the goal, **Done when**, the four wrap-up points and
+Below the header: the goal, **Done when**, the five wrap-up points and
 the path to this conversation's transcript if you know it.
 
 ## Red flags
@@ -277,3 +361,8 @@ the path to this conversation's transcript if you know it.
 | "Tests pass, so it's done." | Done is their Acceptance. |
 | "We're close, five more minutes." | Cut scope. Time is fixed. |
 | "I'll check blockers as I hit them." | Probe them before the build. |
+| "The note says how it is done." | A note is a claim. Find the trace. |
+| "I'll research the options first." | First: how did they do it last time? |
+| "The page lists it." | Check the exact item. |
+| "The fact is from spring, but it should hold." | Older than a month is a hypothesis. |
+| "It is accepted, so we are done." | Clean up: the old fact still lives somewhere. |

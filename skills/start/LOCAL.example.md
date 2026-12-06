@@ -29,5 +29,15 @@ reads it at the start of every session. Where it disagrees with
 - Session logs go to: `~/.claude/start/sessions/`.
 - Things for me to look at go to: (a folder).
 
+## Where my traces live
+- Receipts and orders: (mailbox, shop accounts, bank export)
+- Work history: (repos, tickets, logs)
+- Services I already pay for: (a list, or the file that holds it)
+
+## Clean-up
+- Places that hold facts about me and must be updated when one
+  changes: (notes, registry, reminders)
+- Where session files go when the work is done: (a folder)
+
 ## Never
 - (systems, folders or accounts the session must not touch)

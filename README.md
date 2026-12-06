@@ -38,13 +38,17 @@ script, never from the model's sense of time.
 | Stage | What happens | Gate |
 |---|---|---|
 | 1 Goal | One line, an outcome and not a step. **Done when**: 2–3 checks you can see yourself. | you |
-| 2 Artifacts | What the work needs, where it is, minutes and money to get it. | you |
-| 3 Evidence | Each artifact checked now: primary source, fresh, read in full. | you |
-| 4 Strategy | 2–3 approaches, one pick. Steps, rollback, limits, what is out. | you |
+| 2 Artifacts | How it was done last time, what you already have, your means. Then the rest, with minutes and money. | you |
+| 3 Evidence | Each artifact checked now: primary source, dated, the exact item. A note is a claim. | you |
+| 4 Strategy | Last time's way first, then 1–2 others. The pick is attacked before you see it. Steps, rollback, limits. | you |
 | 5 Blockers | Everything that could stop the build, probed before the build. | you |
 | 6 Build | The plan. New ideas go to the parking lot. | you |
 | 7 Verification | An independent check runs every **Done when**. | you |
 | 8 Acceptance | You check it yourself, with one action and a full address. | you |
+
+After acceptance comes a clean-up: every record that held the old
+fact is brought up to date, and the trace of what worked is kept
+where the next session will look first.
 
 A gate is a stop: the result is shown and the session waits for your
 go. Say "you decide" and the stops after stages 2 to 6 are skipped.
@@ -54,6 +58,11 @@ The goal, anything paid or irreversible, and acceptance stay yours.
 
 - **Machine time does not count.** The timebox is your attention. A
   render or a test run pauses the clock.
+- **It asks how you did it last time.** The first lookup of a session
+  is the trace of the last time: a receipt, an email, a commit. Not a
+  note about it, and not the web.
+- **Old facts are hypotheses.** Every fact carries a date. Anything
+  that moves and is older than a month is checked again today.
 - **Artifacts come with a price.** Minutes and money, before work
   starts.
 - **Blockers have their own stage.** One cheap probe each, before the
@@ -77,7 +86,7 @@ ln -s "$PWD/one-goal/skills/start" ~/.claude/skills/start
 ```
 
 As a plugin (the command is then `/one-goal:start`; this path is not
-tested in 0.0.1):
+tested in 0.0.2):
 
 ```bash
 claude plugin marketplace add cghunters/one-goal
@@ -121,9 +130,13 @@ sh skills/start/scripts/timer.sh now s4821
 
 ## Status
 
-`0.0.1`. One person's tool, published early. There are no evals yet,
+`0.0.2`. One person's tool, published early. There are no evals yet,
 it has been run on Claude Code on macOS only, and the plugin install
 is untested. Expect the wording to change as sessions teach it.
+
+0.0.2 comes from the first two real sessions. Both ran over the
+limit, because the plan was built on an old note while the answer sat
+in a receipt. See the [changelog](CHANGELOG.md).
 
 ## Credits
 
