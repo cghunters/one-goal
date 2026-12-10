@@ -180,7 +180,7 @@ case "$cmd" in
     open_session "${1:-}"; id=$1; shift
     why=$(clean "$*"); [ -n "$why" ] || die "usage: timer.sh fail <id> <reason...>"
     put "$F" accepted no; put "$F" failed "$why"
-    exec "$0" end "$id"
+    exec sh "$0" end "$id"
     ;;
   accept)
     open_session "${1:-}"

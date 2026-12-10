@@ -78,15 +78,15 @@ sh "${CLAUDE_SKILL_DIR}/scripts/timer.sh" now <id>
 ```
 
 pasted as is, in a code block, as the last thing in the message. One
-footer per message, however many stages the message covered.
+footer per message, however many stages the message covered. It shows
+the stage ladder and the time line, and it carries the session id, so
+you can always find it again.
 
 Right above the footer, two short lines in their language:
 
 - **Now:** what is being done this minute, and any open blocker.
 - **Done:** what this message finished, as `done · done · done`. Skip
-  the line when nothing was finished. It shows
-the stage ladder and the time line, and it carries the session id, so
-you can always find it again.
+  the line when nothing was finished.
 
 Never state the time from memory or by feel. Every number comes from
 the script. If the script is missing or fails, say so once, keep the
@@ -221,12 +221,14 @@ plan.
   with the date of each fact.
 - Where sources disagree, show both. They decide.
 - **Every row gets a status**: **proven** (checked against the
-  primary source; for a fact only they hold, their word is the
-  source), **dropped** (they removed it from the work), or **open**,
-  with the reason. There is no "assumed" and no "good enough".
-- The stage ends when no row on the main path is open. An open row
-  stops the session at the gate, in delegated mode too. Show the rows
-  one at a time if there are many; take their answers in a batch.
+  primary source, now), **dropped** (they removed it from the work), or **open**,
+  with the reason. There is no "assumed", no "good enough" and no
+  "on their word": no exceptions. What only they know is not a fact
+  to prove but their decision; it belongs to the goal and **Done
+  when**, not to this table.
+- The stage ends when no row is open. Any open row stops the session
+  at the gate, in delegated mode too. When there are many rows, show
+  them one at a time; they may answer several at once.
 
 ### 4. Strategy
 
@@ -320,7 +322,7 @@ It comes from them and it comes from you.
 
 A new goal that comes up in Acceptance or after it is not drift: the
 path to **Done when** is already walked. It is one line under **Next
-session**, without the call.
+session**: no loud call, no `drift`.
 
 When it happens, say so in one loud line, in their language, before
 anything else: **YOU ARE DRIFTING.** Name the idea, put it in the
@@ -371,7 +373,8 @@ Failed session): Clean-up is finished; the
 result was not accepted and step 4 is done; the time is up. It closes
 the session and prints the final numbers; after it the clock cannot
 be changed. If the limit arrives while your partner is still checking
-in stage 8, ask accepted or not first. On a yes run `accept <id>`.
+in stage 8, ask accepted or not first. On a yes, and only with no ❌
+in **Done when**, run `accept <id>`.
 Then run `end`.
 
 After `end`, give:

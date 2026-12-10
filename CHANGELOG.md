@@ -25,7 +25,8 @@
 - A new goal during Acceptance goes to the next session, not to drift.
 - Failed session: no pause for the person; `fail` keeps every minute.
 
-Lessons from 29 real sessions (12 of 24 accepted), 2026-12-06 to 12-10.
+Lessons from 29 real session logs, 2026-12-06 to 12-10: 24 reached a
+verdict and 12 of them were accepted.
 
 ## 0.0.2 — 2026-12-06
 
