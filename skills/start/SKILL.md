@@ -82,11 +82,22 @@ footer per message, however many stages the message covered. It shows
 the stage ladder and the time line, and it carries the session id, so
 you can always find it again.
 
-Right above the footer, two short lines in their language:
+Right above the footer, in every message, the **where we are** card,
+in their language, five short lines, so they never have to scroll back
+to know the state:
 
-- **Now:** what is being done this minute, and any open blocker.
-- **Done:** what this message finished, as `done · done · done`. Skip
-  the line when nothing was finished.
+- **Goal:** the goal in one line, as accepted at stage 1 (before
+  that: "not set yet").
+- **Artifacts:** each one with its mark: ✅ proven, ❌ open with the
+  reason in three words, ✂ dropped. Many artifacts: the count of ✅,
+  then every ❌ by name. Before stage 2: "not collected yet".
+- **Blocker:** the one that stops the work now, or "none".
+- **Now:** what is being done this minute.
+- **Done:** what this message finished, as `done · done · done`, or
+  "nothing yet".
+
+The card and the footer are the same in every message, the wrap-up
+included. Never drop the card because the message is short.
 
 Never state the time from memory or by feel. Every number comes from
 the script. If the script is missing or fails, say so once, keep the
@@ -444,3 +455,4 @@ the path to this conversation's transcript if you know it.
 | "They said close, that means accepted." | Ask once. No clear yes is not accepted. |
 | "One check failed, but it is mostly there." | A ❌ cannot be accepted. |
 | "They are away, I'll pause the clock." | No pause. Run `fail`. |
+| "The message is short, skip the card." | The card is in every message. |
