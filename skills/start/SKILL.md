@@ -382,7 +382,8 @@ not drift. The clock keeps running.
 
 Not accepted: do step 4 only. The unfinished work stays where it is.
 
-Out of time: edit nothing and wait for nothing. If the result was
+Out of time: edit nothing and wait for nothing, except the one
+question "Accepted?" (see Wrap-up). If the result was
 accepted, write the step 1 list and put it first under **Next
 session**. If it was not, name your scaffolding there instead.
 
