@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.4 — 2026-12-10
+
+- The "where we are" card becomes a two-column table above the footer:
+  the stage ladder on the left; on the right the goal, each artifact
+  with its mark and what it gives the goal, the blocker and what
+  clearing it gives, now, and this message. With an example.
+
 ## 0.0.3 — 2026-12-10
 
 - `timer.sh label <id> <label...>`: the goal changed, the label follows.

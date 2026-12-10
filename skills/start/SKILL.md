@@ -5,7 +5,7 @@ argument-hint: "[minutes] <the goal, in your own words>"
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.0.3"
+  version: "0.0.4"
   category: "productivity"
   tags: "timebox, session, scope, spec, gates, verification"
 ---
@@ -82,23 +82,44 @@ footer per message, however many stages the message covered. It shows
 the stage ladder and the time line, and it carries the session id, so
 you can always find it again.
 
-Right above the footer, in every message, the **where we are** card,
-in their language, five short lines, so they never have to scroll back
-to know the state:
+Right above the footer, in every message, the **where we are** table,
+in their language, so they never have to scroll back to know the
+state. Two columns, eight rows:
 
-- **Goal:** the goal in one line, as agreed at stage 1 (before
-  that: "not set yet").
-- **Artifacts:** each one with its mark: ✅ proven, ❌ open with the
-  reason in three words, ✂ dropped. Many artifacts: the count of ✅,
-  then every ❌ by name. Before stage 2: "not collected yet".
-- **Blocker:** the one that stops the work now, or "none".
-- **Now:** what is being done this minute.
-- **This message:** what this message finished, as
-  `done · done · done`, or "nothing yet". (Not the **Done** of the
-  wrap-up, which is what works at the end, with the proof.)
+- **Left: the stage ladder**, one stage per row, with the marks from
+  the footer (✅ passed, 👉 current, empty ahead).
+- **Right: the state**, one item per row, top down:
+  1. **Goal**: the goal in one line, as agreed at stage 1 (before
+     that: "not set yet").
+  2. **Artifacts**, one per row: ✅ proven, ❌ open with the reason
+     in three words, ✂ dropped, and after a dash what it gives the
+     goal ("— the price is known"). Many artifacts: one row with the
+     count of ✅, then every ❌ in its own row.
+  3. **Blocker**: the one that stops the work now and what clearing
+     it gives, or "none".
+  4. **Now**: what is being done this minute.
+  5. **This message**: what it finished, as `done · done · done`.
+     (Not the **Done** of the wrap-up, which is what works at the end.)
 
-The card and the footer are the same in every message, the wrap-up
-included. Never drop the card because the message is short.
+  More items than rows: add rows with an empty left cell. Fewer: leave
+  the right cell empty.
+
+Example:
+
+| Stage | Where we are |
+|---|---|
+| ✅ 1 Goal | Goal: the backup tells you when it fails |
+| ✅ 2 Artifacts | ✅ backup log — shows the last run |
+| 👉 3 Evidence | ❌ mail alert — not tested yet |
+| 4 Strategy | Blocker: none |
+| 5 Blockers | Now: sending a test alert |
+| 6 Build | This message: log read · alert found |
+| 7 Verification | |
+| 8 Acceptance | |
+
+The table and the footer are in every message, the wrap-up included.
+Never drop the table because the message is short. The footer still
+comes last, as is: it carries the time and the session id.
 
 Never state the time from memory or by feel. Every number comes from
 the script. If the script is missing or fails, say so once, keep the
@@ -458,4 +479,4 @@ the path to this conversation's transcript if you know it.
 | "They said close, that means accepted." | Ask once. No clear yes is not accepted. |
 | "One check failed, but it is mostly there." | A ❌ cannot be accepted. |
 | "They are away, I'll pause the clock." | No pause. Run `fail`. |
-| "The message is short, skip the card." | The card is in every message. |
+| "The message is short, skip the table." | The table is in every message. |
