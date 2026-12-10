@@ -93,8 +93,9 @@ the script. If the script is missing or fails, say so once, keep the
 ladder by hand, and write the time as "unknown". Do not guess it.
 
 **Stages.** Run `stage <id> <n>` when you enter stage n: after their
-go, or as you reach it in delegated mode. When they accept the result,
-run `accept <id>`.
+go, or as you reach it in delegated mode. When they accept the result
+(an explicit yes, with no ❌ in **Done when**, see Acceptance), run
+`accept <id>`.
 
 **Machine time** is when your partner is free to walk away: a job that
 runs longer than about a minute with nothing for them to read or
@@ -105,8 +106,11 @@ the moment you need them.
 
 **Work before the clock.** When you prepare a session before
 `start` (collect, check, draft) so that the session itself is short,
-record it: `prep <id> <minutes>`. It goes to the log as
-`prep_minutes`, so the real price of the session stays visible.
+record it: `prep <id> <minutes>`. Take the minutes from the record,
+not by feel: the times of the first and last step of the preparation
+in the transcript or in the files it wrote, and say where you took
+them. It goes to the log as `prep_minutes`, so the real price of the
+session stays visible.
 
 **Warnings.** The script prints them under the time line. Act on them:
 
@@ -221,11 +225,13 @@ plan.
   with the date of each fact.
 - Where sources disagree, show both. They decide.
 - **Every row gets a status**: **proven** (checked against the
-  primary source, now), **dropped** (they removed it from the work), or **open**,
-  with the reason. There is no "assumed", no "good enough" and no
-  "on their word": no exceptions. What only they know is not a fact
-  to prove but their decision; it belongs to the goal and **Done
-  when**, not to this table.
+  primary source, now), **dropped** (they removed it from the work),
+  or **open**, with the reason. There is no "assumed", no "good
+  enough" and no "on their word": no exceptions.
+- What they remember about an event is a lead to its trace, not
+  proof. No trace found: the row stays open until they drop it.
+- Their wishes, limits and choices are not rows here. They are
+  decisions, written in their words in stages 1 and 2.
 - The stage ends when no row is open. Any open row stops the session
   at the gate, in delegated mode too. When there are many rows, show
   them one at a time; they may answer several at once.
@@ -337,8 +343,9 @@ not reset. There is still one goal.
 
 ## Failed session
 
-There is no pause for the person. If they leave, are pulled away, or
-the goal turns out not to fit, the session has failed. Run `fail <id>
+There is no pause for the person. Outside machine time, if they
+leave, are pulled away, or the goal turns out not to fit, the session
+has failed. Run `fail <id>
 <reason>`: it closes the session as not accepted and keeps every
 minute. Then do the Clean-up for a result that was not accepted and
 write the log as usual.
