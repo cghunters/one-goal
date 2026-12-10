@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.0.3 draft)
+## 0.0.3 — 2026-12-10
 
 - `timer.sh label <id> <label...>`: the goal changed, the label follows.
   The old label is kept and printed as `task_was` in the log header.

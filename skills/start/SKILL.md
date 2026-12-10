@@ -5,7 +5,7 @@ argument-hint: "[minutes] <the goal, in your own words>"
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.0.3-draft"
+  version: "0.0.3"
   category: "productivity"
   tags: "timebox, session, scope, spec, gates, verification"
 ---
