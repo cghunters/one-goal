@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased (0.0.3 draft)
+
+- `timer.sh label <id> <label...>`: the goal changed, the label follows.
+  The old label is kept and printed as `task_was` in the log header.
+- `timer.sh fail <id> <reason...>`: the session failed (the person left,
+  the task did not fit). It closes as not accepted, even after `accept`,
+  and prints `failed: <reason>`. Nothing is taken off the minutes.
+- New header lines only come after the old ones, so tools that read
+  the header keep working.
+- `tests/test_timer.sh`: the first tests for the clock.
+
 ## 0.0.2 — 2026-12-06
 
 Lessons from the first two real sessions. Both ran over the limit and

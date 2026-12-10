@@ -8,7 +8,9 @@
 #   timer.sh pause <id>                   machine time begins (clock stops)
 #   timer.sh resume <id>                  machine time ends (clock runs)
 #   timer.sh drift <id> [note...]         record one drift
+#   timer.sh label <id> <label...>        the goal changed: new label (the old one is kept)
 #   timer.sh accept <id>                  the user accepted the result
+#   timer.sh fail <id> <reason...>        the session failed: close it as not accepted, with the reason
 #   timer.sh end <id>                     close the session, print the numbers for the log
 #   timer.sh list                         sessions on this machine
 set -eu
@@ -22,6 +24,10 @@ CONFIG="$ROOT/config"            # optional: tz=Europe/Berlin
 TOTAL=8
 
 die() { printf 'timer: %s\n' "$*" >&2; exit 1; }
+
+clean() {  # one header-safe line: no newlines, ': ' and ';' would break the log header
+  printf '%s' "$*" | tr '\n;' ' ,' | sed 's/ *: */ - /g'
+}
 
 get() { [ -f "$1" ] && sed -n "s/^$2=//p" "$1" | head -n 1; }
 
@@ -157,6 +163,19 @@ case "$cmd" in
     [ -n "$note" ] && printf 'drift_note=%s\n' "$note" >> "$F"
     footer "$id"
     ;;
+  label)
+    open_session "${1:-}"; id=$1; shift
+    new=$(clean "$*"); [ -n "$new" ] || die "usage: timer.sh label <id> <label...>"
+    old=$(get "$F" label || true)
+    [ -n "$old" ] && printf 'label_was=%s\n' "$old" >> "$F"
+    put "$F" label "$new"; footer "$id"
+    ;;
+  fail)
+    open_session "${1:-}"; id=$1; shift
+    why=$(clean "$*"); [ -n "$why" ] || die "usage: timer.sh fail <id> <reason...>"
+    put "$F" accepted no; put "$F" failed "$why"
+    exec "$0" end "$id"
+    ;;
   accept)
     open_session "${1:-}"
     put "$F" stage "$TOTAL"; put "$F" accepted yes; footer "$1"
@@ -186,6 +205,11 @@ case "$cmd" in
     echo "accepted: $accepted"
     echo "drifts: $(num "$F" drifts)"
     echo "drifts_list: $(sed -n 's/^drift_note=//p' "$F" | tr '\n' ';' | sed 's/;$//; s/;/; /g')"
+    was=$(sed -n 's/^label_was=//p' "$F" | tr '\n' ';' | sed 's/;$//; s/;/; /g')
+    [ -n "$was" ] && echo "task_was: $was"
+    failed=$(get "$F" failed || true)
+    [ -n "$failed" ] && echo "failed: $failed"
+    exit 0
     ;;
   list)
     [ -d "$STATE" ] || exit 0
@@ -197,7 +221,7 @@ case "$cmd" in
     done
     ;;
   ''|help|-h|--help)
-    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
     die "unknown command '$cmd' (try: timer.sh help)"
