@@ -9,6 +9,7 @@
 #   timer.sh resume <id>                  machine time ends (clock runs)
 #   timer.sh drift <id> [note...]         record one drift
 #   timer.sh label <id> <label...>        the goal changed: new label (the old one is kept)
+#   timer.sh prep <id> <minutes>          work done before the clock, for the log
 #   timer.sh accept <id>                  the user accepted the result
 #   timer.sh fail <id> <reason...>        the session failed: close it as not accepted, with the reason
 #   timer.sh end <id>                     close the session, print the numbers for the log
@@ -170,6 +171,11 @@ case "$cmd" in
     [ -n "$old" ] && printf 'label_was=%s\n' "$old" >> "$F"
     put "$F" label "$new"; footer "$id"
     ;;
+  prep)
+    open_session "${1:-}"
+    case "${2:-}" in ''|*[!0-9]*) die "usage: timer.sh prep <id> <minutes>" ;; esac
+    put "$F" prep "$2"; footer "$1"
+    ;;
   fail)
     open_session "${1:-}"; id=$1; shift
     why=$(clean "$*"); [ -n "$why" ] || die "usage: timer.sh fail <id> <reason...>"
@@ -207,6 +213,7 @@ case "$cmd" in
     echo "drifts_list: $(sed -n 's/^drift_note=//p' "$F" | tr '\n' ';' | sed 's/;$//; s/;/; /g')"
     was=$(sed -n 's/^label_was=//p' "$F" | tr '\n' ';' | sed 's/;$//; s/;/; /g')
     [ -n "$was" ] && echo "task_was: $was"
+    [ "$(num "$F" prep)" -gt 0 ] && echo "prep_minutes: $(num "$F" prep)"
     failed=$(get "$F" failed || true)
     [ -n "$failed" ] && echo "failed: $failed"
     exit 0
@@ -221,7 +228,7 @@ case "$cmd" in
     done
     ;;
   ''|help|-h|--help)
-    sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
     die "unknown command '$cmd' (try: timer.sh help)"

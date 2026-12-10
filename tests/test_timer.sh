@@ -32,14 +32,17 @@ ok "ended session refuses label" sh -c "! sh '$T' label '$id' x"
 
 id2=$(sh "$T" start 30 to fail | sed -n 's/^session id: //p')
 sh "$T" accept "$id2" >/dev/null
+ok "prep needs a number" sh -c "! sh '$T' prep '$id2' ten"
+sh "$T" prep "$id2" 25 >/dev/null
 ok "fail needs a reason" sh -c "! sh '$T' fail '$id2'"
 f=$(sh "$T" fail "$id2" left the desk: nobody here)
 ok "fail closes as not accepted, even after accept" has "$f" "accepted: no"
+ok "prep goes to the log" has "$f" "prep_minutes: 25"
 ok "fail prints the reason" has "$f" "failed: left the desk - nobody here"
 ok "fail counts no stage as passed beyond the current" has "$f" "stages_passed: 7"
 ok "failed session is closed" sh -c "! sh '$T' stage '$id2' 2"
 keys=$(printf '%s\n' "$f" | cut -d: -f1 | tr '\n' ' ')
-ok "header keeps the old fields in order, new ones only after" test "$keys" = "date task start end minutes limit machine_minutes fit stages_passed accepted drifts drifts_list failed "
+ok "header keeps the old fields in order, new ones only after" test "$keys" = "date task start end minutes limit machine_minutes fit stages_passed accepted drifts drifts_list prep_minutes failed "
 
 echo "RESULT: $FAILS failed"
 [ "$FAILS" -eq 0 ]

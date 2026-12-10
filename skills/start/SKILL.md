@@ -5,7 +5,7 @@ argument-hint: "[minutes] <the goal, in your own words>"
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.0.2"
+  version: "0.0.3-draft"
   category: "productivity"
   tags: "timebox, session, scope, spec, gates, verification"
 ---
@@ -78,7 +78,13 @@ sh "${CLAUDE_SKILL_DIR}/scripts/timer.sh" now <id>
 ```
 
 pasted as is, in a code block, as the last thing in the message. One
-footer per message, however many stages the message covered. It shows
+footer per message, however many stages the message covered.
+
+Right above the footer, two short lines in their language:
+
+- **Now:** what is being done this minute, and any open blocker.
+- **Done:** what this message finished, as `done · done · done`. Skip
+  the line when nothing was finished. It shows
 the stage ladder and the time line, and it carries the session id, so
 you can always find it again.
 
@@ -96,6 +102,11 @@ decide. A render, a download, a test suite, a subagent. Your ordinary
 reading, thinking and writing is not machine time. Run `pause <id>`
 before such a job. Run `resume <id>` the moment they write to you, or
 the moment you need them.
+
+**Work before the clock.** When you prepare a session before
+`start` (collect, check, draft) so that the session itself is short,
+record it: `prep <id> <minutes>`. It goes to the log as
+`prep_minutes`, so the real price of the session stays visible.
 
 **Warnings.** The script prints them under the time line. Act on them:
 
@@ -115,15 +126,26 @@ Skipping a stop is not skipping a stage. Artifacts and Evidence are
 still two separate passes, each with its own short table, and both
 are finished before Strategy begins.
 
-Three stops stay theirs whatever they said: the gate after stage 1
-(the goal and what done means), anything that costs money or cannot be
-undone, and Acceptance.
+Four stops stay theirs whatever they said: the gate after stage 1
+(the goal and what done means); the gate after stage 3 while any row
+of the evidence table is still open; anything that costs money or
+cannot be undone; and Acceptance.
+
+At such a stop, write it so they understand it at a glance, without
+scrolling back: what is open, in one or two lines; what you propose;
+what good their decision brings. Then wait. The decision is theirs.
 
 ## The stages
 
 ### 1. Goal
 
 Restate the goal in one line, with the limit, and ask if you have it.
+
+Their words are often an intent, not yet a goal ("check everything,
+the roles, the logic"). Then you write the goal and **Done when**
+from that intent and offer it as a proposal they can correct: "Today:
+only Moscow. We build here. Right?" A proposal beats a question. The
+words in the `/start` command are a draft, not the goal.
 
 - A goal is an outcome for them, not a step. "Set up the bot" is a
   step. "Control my computer from the street" is a goal. If they gave
@@ -161,7 +183,12 @@ answered.
    examples. Only now the market, the docs and the news.
 
 Each lookup is a few minutes. If one runs long, write down what is
-missing and go on.
+missing and go on, and come back to it in stage 3.
+
+An artifact your partner named is required. Write "not found" only
+after a second round of search: by the date of the event, not by its
+name, at most five minutes. Not found after that is an open row, not a
+missing one.
 
 - They may list what exists and where. You still run the four lookups.
 - You add what a senior practitioner would want and they did not
@@ -193,6 +220,13 @@ plan.
 - Show the proof: command output, a quote, a file path. One table,
   with the date of each fact.
 - Where sources disagree, show both. They decide.
+- **Every row gets a status**: **proven** (checked against the
+  primary source; for a fact only they hold, their word is the
+  source), **dropped** (they removed it from the work), or **open**,
+  with the reason. There is no "assumed" and no "good enough".
+- The stage ends when no row on the main path is open. An open row
+  stops the session at the gate, in delegated mode too. Show the rows
+  one at a time if there are many; take their answers in a batch.
 
 ### 4. Strategy
 
@@ -252,15 +286,27 @@ that sees the goal and the result and not your reasoning. A test or a
 script counts when it checks the result from outside, the way your
 partner would. Check the finished thing, not every step.
 
-- Run every **Done when** check from stage 1.
-- A failure: fix, then verify again. Stay inside the attempt limit.
+- Run every **Done when** check from stage 1, on the screen they will
+  use. A file with many sheets or pages: check all of them and say how
+  many there were.
+- A failure: fix, then verify again, all of it, not only the fixed
+  part. Stay inside the attempt limit.
+- Questions that come up on the way can go to more independent
+  checkers at once. They get only what is left.
 - Limit reached: stop, roll back, say so plainly.
 
 ### 8. Acceptance
 
 Your partner checks it themselves. Give them one action with a full
-address: which device, which program, which place, what to press. Then
-wait for accepted or not accepted.
+address: which device, which program, which place, what to press.
+
+Then show the **Done when** list with ✅ or ❌ for each check, and
+name every ❌ out loud. A result with a ❌ cannot be accepted: fix it
+inside the remaining time, or it goes to the next session.
+
+Wait for an explicit "accepted" or "yes". "Close", "enough" or "that's
+it" is not acceptance: ask once, "Accepted?". No answer means not
+accepted. Do not write the word "accepted" before this stage.
 
 - Accepted: run `accept <id>`, clean up, then wrap up.
 - Not accepted: one fix inside the remaining time, or it goes to the
@@ -272,6 +318,10 @@ Drift is anything that is not on the path to **Done when**: a new
 idea, a tool about the tool, a tidy-up, an interesting side question.
 It comes from them and it comes from you.
 
+A new goal that comes up in Acceptance or after it is not drift: the
+path to **Done when** is already walked. It is one line under **Next
+session**, without the call.
+
 When it happens, say so in one loud line, in their language, before
 anything else: **YOU ARE DRIFTING.** Name the idea, put it in the
 parking lot, run `drift <id> <the idea>`, and go back to the current
@@ -279,8 +329,17 @@ stage. Do not discuss the idea. Do not do "just a quick one".
 
 If they insist, it is their session. Ask once whether the new idea
 replaces the goal. If yes, the old goal goes to the parking lot, you
-go back to stage 1 with a new goal and a new **Done when**, and the
-clock keeps running: the limit does not reset. There is still one goal.
+go back to stage 1 with a new goal and a new **Done when**, run
+`label <id> <new label>`, and the clock keeps running: the limit does
+not reset. There is still one goal.
+
+## Failed session
+
+There is no pause for the person. If they leave, are pulled away, or
+the goal turns out not to fit, the session has failed. Run `fail <id>
+<reason>`: it closes the session as not accepted and keeps every
+minute. Then do the Clean-up for a result that was not accepted and
+write the log as usual.
 
 ## Clean-up
 
@@ -307,7 +366,8 @@ session**. If it was not, name your scaffolding there instead.
 
 ## Wrap-up
 
-Run `end <id>` at one of three moments: Clean-up is finished; the
+Run `end <id>` at one of three moments (or `fail <id> <reason>`, see
+Failed session): Clean-up is finished; the
 result was not accepted and step 4 is done; the time is up. It closes
 the session and prints the final numbers; after it the clock cannot
 be changed. If the limit arrives while your partner is still checking
@@ -325,8 +385,9 @@ After `end`, give:
 Then write the session log. Default place: `~/.claude/start/sessions/`,
 file `YYYY-MM-DD-topic.md`; `LOCAL.md` may name another. It starts with
 this header, so that months later the sessions can be counted instead
-of remembered. The first twelve fields are the `end` output, copied as
-is. You fill in the last two.
+of remembered. The fields up to `drifts_list` are the `end` output,
+copied as is, and so are `task_was`, `prep_minutes` and `failed` when
+`end` prints them. You fill in the last two.
 
 ```yaml
 ---
@@ -342,6 +403,9 @@ stages_passed:
 accepted:
 drifts:
 drifts_list:
+task_was:               # only if printed: the labels before a goal change
+prep_minutes:           # only if printed: work before the clock
+failed:                 # only if printed: why the session failed
 blocker_found_at_min:   # minute on the clock when a blocker first changed the plan; empty if none
 helped:                 # one line: what helped most this session
 ---
@@ -366,3 +430,7 @@ the path to this conversation's transcript if you know it.
 | "The page lists it." | Check the exact item. |
 | "The fact is from spring, but it should hold." | Older than a month is a hypothesis. |
 | "It is accepted, so we are done." | Clean up: the old fact still lives somewhere. |
+| "They said go, so I pass the evidence gate." | An open row stops you, in delegated mode too. |
+| "They said close, that means accepted." | Ask once. No clear yes is not accepted. |
+| "One check failed, but it is mostly there." | A ❌ cannot be accepted. |
+| "They are away, I'll pause the clock." | No pause. Run `fail`. |

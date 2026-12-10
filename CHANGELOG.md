@@ -10,6 +10,22 @@
 - New header lines only come after the old ones, so tools that read
   the header keep working.
 - `tests/test_timer.sh`: the first tests for the clock.
+- `timer.sh prep <id> <minutes>`: work done before the clock goes to the
+  log as `prep_minutes`.
+- Evidence: every row is proven, dropped or open. No "assumed". An open
+  row on the main path stops the session at the gate, in delegated mode
+  too; the stop explains itself at a glance and the person decides.
+- A named artifact is required; "not found" only after a second round
+  of search by the date of the event.
+- Goal: from an intent, the session writes the goal as a proposal.
+- Every message ends with "Now" and "Done" lines above the footer.
+- Verification re-checks everything after a fix, on the person's screen.
+- Acceptance: the Done-when list with a mark for each check; a failed
+  check cannot be accepted; "close" is not acceptance.
+- A new goal during Acceptance goes to the next session, not to drift.
+- Failed session: no pause for the person; `fail` keeps every minute.
+
+Lessons from 29 real sessions (12 of 24 accepted), 2026-12-06 to 12-10.
 
 ## 0.0.2 — 2026-12-06
 
