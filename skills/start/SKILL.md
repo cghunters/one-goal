@@ -86,15 +86,16 @@ Right above the footer, in every message, the **where we are** card,
 in their language, five short lines, so they never have to scroll back
 to know the state:
 
-- **Goal:** the goal in one line, as accepted at stage 1 (before
+- **Goal:** the goal in one line, as agreed at stage 1 (before
   that: "not set yet").
 - **Artifacts:** each one with its mark: ✅ proven, ❌ open with the
   reason in three words, ✂ dropped. Many artifacts: the count of ✅,
   then every ❌ by name. Before stage 2: "not collected yet".
 - **Blocker:** the one that stops the work now, or "none".
 - **Now:** what is being done this minute.
-- **Done:** what this message finished, as `done · done · done`, or
-  "nothing yet".
+- **This message:** what this message finished, as
+  `done · done · done`, or "nothing yet". (Not the **Done** of the
+  wrap-up, which is what works at the end, with the proof.)
 
 The card and the footer are the same in every message, the wrap-up
 included. Never drop the card because the message is short.
@@ -193,7 +194,8 @@ answered.
    tools and people that already do this, or part of it.
 3. **Their means.** What they can do today: access and permissions,
    machines at hand, ways to pay, what they will not spend or change.
-   Their limits are artifacts too. Write them down in their words.
+   Their limits are decisions, not artifacts: write them down in their
+   words, above the table. They get no mark and hold no gate.
 4. **Everything else.** Files, links, access, data, machines,
    examples. Only now the market, the docs and the news.
 
@@ -356,10 +358,10 @@ not reset. There is still one goal.
 
 There is no pause for the person. Outside machine time, if they
 leave, are pulled away, or the goal turns out not to fit, the session
-has failed. Run `fail <id>
-<reason>`: it closes the session as not accepted and keeps every
-minute. Then do the Clean-up for a result that was not accepted and
-write the log as usual.
+has failed. Run `fail <id> <reason>`: it closes the session as not
+accepted and keeps every minute. Then do the Clean-up for a result
+that was not accepted, give the five wrap-up points, and write the
+log as usual.
 
 ## Clean-up
 
@@ -395,7 +397,7 @@ in stage 8, ask accepted or not first. On a yes, and only with no ❌
 in **Done when**, run `accept <id>`.
 Then run `end`.
 
-After `end`, give:
+After `end` (or `fail`), give:
 
 - **Done**: what works, with the proof.
 - **Updated**: the records Clean-up changed.

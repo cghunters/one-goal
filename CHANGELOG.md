@@ -12,8 +12,8 @@
 - `tests/test_timer.sh`: the first tests for the clock.
 - `timer.sh prep <id> <minutes>`: work done before the clock goes to the
   log as `prep_minutes`.
-- Evidence: every row is proven, dropped or open. No "assumed". An open
-  row on the main path stops the session at the gate, in delegated mode
+- Evidence: every row is proven, dropped or open. No "assumed". Any open
+  row stops the session at the gate, in delegated mode
   too; the stop explains itself at a glance and the person decides.
 - A named artifact is required; "not found" only after a second round
   of search by the date of the event.
