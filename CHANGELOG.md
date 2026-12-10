@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.5 — 2026-12-11
+
+- The version is visible: the footer's time line ends with
+  `start <version>` (read from SKILL.md), and the skill description,
+  shown in the command menu, starts with `v0.0.5`.
+- `timer.sh start` records the working folder (`cwd`) in the session
+  state, so a status line can show the session of its own window.
+- README status brought up to date.
+
 ## 0.0.4 — 2026-12-10
 
 - The "where we are" card becomes a two-column table above the footer:

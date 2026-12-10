@@ -23,6 +23,8 @@ STATE="$ROOT/state"
 STAGES_FILE="$ROOT/stages.txt"   # optional: 8 lines, your own stage names
 CONFIG="$ROOT/config"            # optional: tz=Europe/Berlin
 TOTAL=8
+SKILL_MD="$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)/SKILL.md"
+VERSION=$(sed -n 's/^ *version: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\}.*/\1/p' "$SKILL_MD" 2>/dev/null | head -n 1)
 
 die() { printf 'timer: %s\n' "$*" >&2; exit 1; }
 
@@ -102,7 +104,7 @@ footer() {
     printf '%s %s %s\n' "$mark" "$i" "$(stage_name "$i")"
     i=$(( i + 1 ))
   done
-  line="⏱ $used / $limit min · $left left · stage $stage/$TOTAL · id $id"
+  line="⏱ $used / $limit min · $left left · stage $stage/$TOTAL · id $id${VERSION:+ · start $VERSION}"
   if [ "$(num "$F" ended)" -gt 0 ]; then
     printf '%s\n' "$line · ended"
     return 0
@@ -132,7 +134,7 @@ case "$cmd" in
     {
       echo "start=$(date +%s)"; echo "limit=$limit"; echo "paused=0"
       echo "pause_at=0"; echo "stage=1"; echo "drifts=0"; echo "ended=0"
-      echo "accepted=no"; echo "label=$label"
+      echo "accepted=no"; echo "label=$label"; echo "cwd=$(clean "$PWD")"
     } > "$F"
     echo "session id: $id"
     footer "$id"

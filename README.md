@@ -86,7 +86,7 @@ ln -s "$PWD/one-goal/skills/start" ~/.claude/skills/start
 ```
 
 As a plugin (the command is then `/one-goal:start`; this path is not
-tested in 0.0.2):
+tested yet):
 
 ```bash
 claude plugin marketplace add cghunters/one-goal
@@ -130,11 +130,14 @@ sh skills/start/scripts/timer.sh now s4821
 
 ## Status
 
-`0.0.2`. One person's tool, published early. There are no evals yet,
+`0.0.5`. One person's tool, published early. There are no evals yet,
 it has been run on Claude Code on macOS only, and the plugin install
 is untested. Expect the wording to change as sessions teach it.
 
-0.0.2 comes from the first two real sessions. Both ran over the
+The version is printed at the end of every footer line and at the
+start of the skill's description, so you always know which one you run.
+
+0.0.2 came from the first two real sessions. Both ran over the
 limit, because the plan was built on an old note while the answer sat
 in a receipt. See the [changelog](CHANGELOG.md).
 

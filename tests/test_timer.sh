@@ -44,5 +44,10 @@ ok "failed session is closed" sh -c "! sh '$T' stage '$id2' 2"
 keys=$(printf '%s\n' "$f" | cut -d: -f1 | tr '\n' ' ')
 ok "header keeps the old fields in order, new ones only after" test "$keys" = "date task start end minutes limit machine_minutes fit stages_passed accepted drifts drifts_list prep_minutes failed "
 
+id3=$(sh "$T" start 20 version check | sed -n 's/^session id: //p')
+V=$(sed -n 's/^ *version: *"\([0-9.]*\)".*/\1/p' "$HERE/skills/start/SKILL.md" | head -n 1)
+ok "footer ends with the skill version" has "$(sh "$T" now "$id3")" "id $id3 · start $V"
+ok "start records the working folder" grep -q "^cwd=$PWD" "$ONE_GOAL_HOME/state/$id3.state"
+
 echo "RESULT: $FAILS failed"
 [ "$FAILS" -eq 0 ]

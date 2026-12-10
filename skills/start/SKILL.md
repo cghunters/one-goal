@@ -1,11 +1,11 @@
 ---
 name: start
-description: "Run one timeboxed working session: one goal, eight gated stages from Goal to Acceptance, a clock that counts human minutes only, a locked scope and a loud call when the work drifts. Invoke with /start [minutes] <goal>."
+description: "v0.0.5 · Run one timeboxed working session: one goal, eight gated stages from Goal to Acceptance, a clock that counts human minutes only, a locked scope and a loud call when the work drifts. Invoke with /start [minutes] <goal>."
 argument-hint: "[minutes] <the goal, in your own words>"
 disable-model-invocation: true
 license: MIT
 metadata:
-  version: "0.0.4"
+  version: "0.0.5"
   category: "productivity"
   tags: "timebox, session, scope, spec, gates, verification"
 ---
@@ -78,7 +78,9 @@ sh "${CLAUDE_SKILL_DIR}/scripts/timer.sh" now <id>
 ```
 
 pasted as is, in a code block, as the last thing in the message. One
-footer per message, however many stages the message covered. It shows
+footer per message, however many stages the message covered. Its time
+line ends with the skill version, so your partner always knows which
+one runs. It shows
 the stage ladder and the time line, and it carries the session id, so
 you can always find it again.
 

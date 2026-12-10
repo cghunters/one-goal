@@ -1,6 +1,6 @@
 {
   "name": "one-goal",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "One goal, eight gated stages, one timebox. A session skill for Claude Code that counts human minutes only and calls out drift.",
   "author": {
     "name": "cghunters",
